@@ -44,3 +44,65 @@
 // =============================================================================
 
 
+const readlineSync = require("readline-sync");
+
+function calculateSum(numbers) {
+  let sum = 0;
+  for (let i = 0; i < numbers.length; i++) {
+    sum += numbers[i];
+  }
+  return sum;
+}
+
+function calculateAverage(numbers) {
+  return calculateSum(numbers) / numbers.length;
+}
+
+function findMaximum(numbers) {
+  let max = numbers[0];
+  for (let i = 1; i < numbers.length; i++) {
+    if (numbers[i] > max) {
+      max = numbers[i];
+    }
+  }
+  return max;
+}
+
+function findMinimum(numbers) {
+  let min = numbers[0];
+  for (let i = 1; i < numbers.length; i++) {
+    if (numbers[i] < min) {
+      min = numbers[i];
+    }
+  }
+  return min;
+}
+
+function main() {
+  const n = Number(readlineSync.question("How many numbers? "));
+
+  if (!Number.isInteger(n) || n <= 0) {
+    console.log("Error: N must be a positive integer.");
+    return;
+  }
+
+  const numbers = [];
+  for (let i = 1; i <= n; i++) {
+    let value = Number(readlineSync.question("Enter number " + i + ": "));
+
+    while (isNaN(value)) {
+      console.log("That is not a valid number. Try again.");
+      value = Number(readlineSync.question("Enter number " + i + ": "));
+    }
+
+    numbers.push(value);
+  }
+
+  console.log("\nResults:");
+  console.log("Sum:     " + calculateSum(numbers));
+  console.log("Average: " + calculateAverage(numbers));
+  console.log("Maximum: " + findMaximum(numbers));
+  console.log("Minimum: " + findMinimum(numbers));
+}
+
+main();
