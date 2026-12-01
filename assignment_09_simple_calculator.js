@@ -75,3 +75,47 @@
 // =============================================================================
 
 
+const readlineSync = require('readline-sync');
+
+function showMenu() {
+  console.log('\n============================');
+  console.log('     SIMPLE CALCULATOR');
+  console.log('============================');
+  console.log('1. Addition');
+  console.log('2. Subtraction');
+  console.log('3. Multiplication');
+  console.log('4. Division');
+  console.log('5. Modulus');
+  console.log('6. Exponentiation');
+  console.log('7. Quit');
+}
+
+function add(a, b) {
+  return a + b;
+}
+
+function subtract(a, b) {
+  return a - b;
+}
+
+function multiply(a, b) {
+  return a * b;
+}
+
+function divide(a, b) {
+  return a / b;
+}
+
+function modulus(a, b) {
+  return a % b;
+}
+
+function power(a, b) {
+  return a ** b;
+}
+
+function readNumber(prompt) {
+  let value = Number(readlineSync.question(prompt));
+  while (isNaN(value)) {
+    console.log('That is not a valid number. Try again.');
+    value = Number(readlineSync.question(prompt));
